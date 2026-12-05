@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ple-agent-harness"
+version = "0.1.0"
+description = "An extensible autonomous-agent harness for long-horizon engineering benchmark tasks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "PLE Agent Harness contributors" }]
+dependencies = ["google-genai>=1.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+ple-agent = "ple_agent_harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ple_agent_harness"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
